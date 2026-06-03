@@ -11,7 +11,7 @@ def fetch_weather(city: str):
     params = {
         "q": city,
         "appid": API_KEY,
-        "units": "metric"
+        "units": "imperial"
     }
 
     response = requests.get(BASE_URL, params=params)
@@ -22,8 +22,8 @@ def fetch_weather(city: str):
 
     return {
         "city": data["name"],
-        "temperature_c": data["main"]["temp"],
-        "humidity:": data["main"]["humidity"],
+        "temperature_f": data["main"]["temp"],
+        "humidity": data["main"]["humidity"],
         "description": data["weather"][0]["description"]
         
 
